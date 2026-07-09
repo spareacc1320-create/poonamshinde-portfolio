@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Poonam Shinde · Marketing Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap');
+
+/* ─── CALIBRI STACK ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Calibri, 'Calibri', 'Gill Sans', 'Gill Sans MT', Myriad Pro, Myriad, 'DejaVu Sans Condensed', 'Liberation Sans', 'Nimbus Sans L', Tahoma, Geneva, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  background: #F4F4F2;
+  color: #1A1A1A;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── MONOCHROMATIC PALETTE ───
+   Base: deep charcoal family
+   Accent: warm platinum / off-white
+   Pop: single gold tone
+*/
+:root {
+  --c0: #0A0A0A;       /* near black */
+  --c1: #1A1A1A;       /* ink */
+  --c2: #2C2C2C;       /* dark charcoal */
+  --c3: #3E3E3E;       /* charcoal */
+  --c4: #5A5A5A;       /* mid grey */
+  --c5: #888888;       /* light grey */
+  --c6: #BCBCBC;       /* silver */
+  --c7: #E0E0DE;       /* platinum */
+  --c8: #F4F4F2;       /* off-white paper */
+  --c9: #FAFAF9;       /* near white */
+  --gold: #B8962E;     /* single accent — warm gold */
+  --gold-l: #D4AF50;   /* lighter gold */
+  --white: #FFFFFF;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 64px; height: 64px;
+  background: var(--c0);
+  border-bottom: 1px solid var(--c2);
+}
+.nav-logo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em;
+  color: var(--white); text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+nav ul { list-style: none; display: flex; gap: 32px; align-items: center; }
+nav ul a {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--c6); text-decoration: none;
+  transition: color 0.2s;
+}
+nav ul a:hover { color: var(--gold-l); }
+.nav-li {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; background: var(--c2); color: var(--white) !important;
+  border-radius: 3px; font-size: 0.74rem !important; font-weight: 700 !important;
+  letter-spacing: 0.08em; text-decoration: none;
+  border: 1px solid var(--c3); transition: background 0.2s;
+}
+.nav-li:hover { background: var(--gold) !important; border-color: var(--gold); color: var(--c0) !important; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 55% 45%;
+  padding-top: 64px;
+  background: var(--c0);
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 64px 80px 72px;
+  position: relative;
+}
+.hero-left::after {
+  content: '';
+  position: absolute; right: 0; top: 15%; bottom: 15%;
+  width: 1px; background: var(--c2);
+}
+.hero-eyebrow {
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 22px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: ''; display: inline-block;
+  width: 32px; height: 1px; background: var(--gold);
+}
+.hero-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3.2rem, 5vw, 5rem);
+  font-weight: 800; line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.hero-name .dim { color: var(--c4); }
+.hero-title {
+  font-size: 1.1rem; color: var(--c5); font-weight: 400;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--c2);
+}
+.hero-tagline {
+  font-size: 1.15rem; color: var(--c6); font-weight: 300;
+  max-width: 440px; line-height: 1.7; margin-bottom: 36px;
+}
+.hero-tagline strong { color: var(--white); font-weight: 600; }
+.hero-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 3px;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em;
+  text-decoration: none; transition: all 0.2s; border: 1px solid;
+}
+.pill-li { background: #0A66C2; color: #fff; border-color: #0A66C2; }
+.pill-li:hover { background: #084e9a; border-color: #084e9a; }
+.pill-port { background: transparent; color: var(--gold-l); border-color: var(--gold); }
+.pill-port:hover { background: var(--gold); color: var(--c0); }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 3px;
+  font-size: 0.83rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; text-decoration: none;
+  transition: all 0.22s; cursor: pointer; border: none;
+}
+.btn-gold { background: var(--gold); color: var(--c0); }
+.btn-gold:hover { background: var(--gold-l); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--c6); border: 1px solid var(--c3); }
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold-l); transform: translateY(-2px); }
+
+.hero-right {
+  background: var(--c1);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 48px;
+  gap: 2px;
+}
+.stat-card {
+  padding: 28px 32px;
+  border-left: 2px solid var(--c2);
+  transition: border-color 0.2s;
+}
+.stat-card:hover { border-color: var(--gold); }
+.stat-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3rem; font-weight: 800;
+  color: var(--gold); line-height: 1; margin-bottom: 6px;
+}
+.stat-label { font-size: 0.88rem; color: var(--c5); line-height: 1.5; }
+
+/* ─── SECTION COMMON ─── */
+section { padding: 96px 72px; }
+.ey {
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 10px;
+}
+.ey::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--gold); }
+.st {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 700; letter-spacing: -0.01em;
+  line-height: 1.15; margin-bottom: 52px;
+  color: var(--c1);
+}
+
+/* ─── BRIDGE BAND ─── */
+.bridge {
+  background: var(--c1); color: var(--white);
+  padding: 64px 72px;
+  display: flex; align-items: flex-start; gap: 56px;
+  border-top: 3px solid var(--gold);
+}
+.bridge-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  font-weight: 800; line-height: 1.2;
+  flex: 0 0 300px; color: var(--white);
+}
+.bridge-title em { font-style: normal; color: var(--gold-l); }
+.bridge-list { list-style: none; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.bridge-list li {
+  display: flex; align-items: flex-start; gap: 14px;
+  font-size: 1rem; color: var(--c6); line-height: 1.6;
+}
+.bridge-list li::before {
+  content: '→'; color: var(--gold); font-weight: 700;
+  flex-shrink: 0; margin-top: 1px; font-size: 1rem;
+}
+
+/* ─── COMPETENCIES ─── */
+.comp-sec { background: var(--c9); }
+.comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--c7); }
+.comp-card {
+  padding: 40px 32px; background: var(--c9);
+  position: relative; overflow: hidden;
+  transition: background 0.25s;
+}
+.comp-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px; background: var(--gold); transition: width 0.3s;
+}
+.comp-card:hover { background: var(--white); }
+.comp-card:hover::after { width: 100%; }
+.comp-icon { font-size: 1.8rem; margin-bottom: 14px; }
+.comp-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--c1); }
+.comp-desc { font-size: 0.93rem; color: var(--c4); line-height: 1.65; }
+
+/* ─── PORTFOLIO ─── */
+.portfolio-sec { background: var(--c8); }
+.brand-section { margin-bottom: 72px; }
+.brand-header {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 28px; padding-bottom: 16px;
+  border-bottom: 1px solid var(--c7);
+}
+.brand-tag {
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 6px 16px;
+  border-radius: 2px;
+}
+.bt-bny { background: var(--c1); color: var(--gold); border: 1px solid var(--c3); }
+.bt-wip { background: var(--c2); color: var(--white); }
+.bt-sie { background: var(--c3); color: var(--white); }
+.bt-pol { background: var(--c2); color: var(--white); }
+.bt-qh  { background: var(--c1); color: var(--c6); }
+.brand-desc { font-size: 0.93rem; color: var(--c4); max-width: 640px; line-height: 1.6; }
+
+/* Live link cards */
+.link-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+.link-card {
+  background: var(--white); border: 1px solid var(--c7);
+  padding: 28px 24px; border-radius: 2px;
+  text-decoration: none; color: inherit;
+  transition: all 0.22s; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.link-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 3px; height: 0; background: var(--gold);
+  transition: height 0.3s;
+}
+.link-card:hover { border-color: var(--c5); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.08); }
+.link-card:hover::before { height: 100%; }
+.lc-icon { font-size: 1.6rem; }
+.lc-tag {
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--c5);
+}
+.lc-title { font-size: 1rem; font-weight: 700; color: var(--c1); line-height: 1.35; }
+.lc-desc { font-size: 0.87rem; color: var(--c4); line-height: 1.55; }
+.lc-url {
+  font-size: 0.75rem; color: var(--gold); letter-spacing: 0.03em;
+  margin-top: auto; padding-top: 8px;
+  border-top: 1px solid var(--c7);
+  display: flex; align-items: center; gap: 5px;
+}
+
+/* proj visual cards */
+.proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pc {
+  background: var(--white); border: 1px solid var(--c7);
+  overflow: hidden; border-radius: 2px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.pc:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.09); }
+.pc-visual {
+  width: 100%; aspect-ratio: 16/9;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 8px;
+}
+.vis-c1 { background: var(--c1); }
+.vis-c2 { background: var(--c2); }
+.vis-c3 { background: var(--c3); }
+.pc-icon { font-size: 2rem; }
+.pc-sub { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c5); }
+.pc-info { padding: 16px 18px; }
+.pc-tag {
+  display: inline-block; font-size: 0.62rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 8px; background: var(--c2); color: var(--white);
+  border-radius: 2px; margin-bottom: 7px;
+}
+.pc-title { font-size: 0.93rem; font-weight: 700; color: var(--c1); line-height: 1.35; }
+
+.view-btn {
+  margin-top: 20px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px; background: var(--c1); color: var(--gold);
+  border-radius: 3px; font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  text-decoration: none; transition: background 0.2s; border: 1px solid var(--c3);
+}
+.view-btn:hover { background: var(--gold); color: var(--c0); border-color: var(--gold); }
+
+.pr-links { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.pr-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.86rem; color: var(--c1); text-decoration: none;
+  border: 1px solid var(--c6); padding: 9px 16px; border-radius: 3px;
+  width: fit-content; transition: all 0.2s; background: var(--white);
+}
+.pr-link:hover { background: var(--c1); color: var(--gold); border-color: var(--c1); }
+
+/* portfolio banner */
+.port-banner {
+  background: var(--c1); border: 1px solid var(--c3); border-radius: 3px;
+  padding: 24px 32px; display: flex; align-items: center;
+  justify-content: space-between; gap: 24px; margin-bottom: 52px;
+}
+.port-banner p { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.port-banner h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); }
+
+/* ─── EXPERIENCE ─── */
+.exp-sec { background: var(--white); }
+.exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.exp-card {
+  border: 1px solid var(--c7); padding: 34px 30px;
+  background: var(--c9);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative; overflow: hidden;
+}
+.exp-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 3px; height: 0; background: var(--gold); transition: height 0.3s;
+}
+.exp-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+.exp-card:hover::before { height: 100%; }
+.exp-tag {
+  display: inline-block; font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 10px; background: var(--c2); color: var(--c7);
+  border-radius: 2px; margin-bottom: 14px;
+}
+.exp-company { font-family: 'Playfair Display', Georgia, serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 3px; color: var(--c1); }
+.exp-role { font-size: 0.83rem; color: var(--c4); margin-bottom: 14px; font-weight: 500; }
+.exp-wins { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.exp-wins li {
+  font-size: 0.93rem; color: var(--c3); line-height: 1.6;
+  padding-left: 16px; position: relative;
+}
+.exp-wins li::before { content: '▸'; position: absolute; left: 0; color: var(--gold); font-size: 0.75rem; top: 3px; }
+
+/* ─── TOOLS ─── */
+.tools-sec { background: var(--c1); padding: 64px 72px; }
+.tools-sec .ey { color: var(--gold); }
+.tools-sec .ey::before { background: var(--gold); }
+.tools-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.9rem; font-weight: 700; color: var(--white); margin-bottom: 32px; }
+.tools-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+.tool-pill {
+  padding: 9px 18px; border-radius: 3px; font-size: 0.84rem; font-weight: 500;
+  border: 1px solid var(--c3); color: var(--c6); transition: all 0.2s;
+  background: var(--c2);
+}
+.tool-pill:hover { background: var(--gold); border-color: var(--gold); color: var(--c0); }
+.tool-pill.hl { background: rgba(184,150,46,0.12); border-color: var(--gold); color: var(--gold-l); }
+
+/* ─── METRICS ─── */
+.met-sec { background: var(--c8); }
+.met-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--c7); }
+.met-item {
+  background: var(--c9); text-align: center;
+  padding: 48px 20px; transition: background 0.2s;
+}
+.met-item:hover { background: var(--white); }
+.met-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3rem; font-weight: 800; color: var(--c1); line-height: 1; margin-bottom: 8px;
+}
+.met-num sup { font-size: 1.4rem; }
+.met-label { font-size: 0.87rem; color: var(--c4); line-height: 1.55; max-width: 130px; margin: 0 auto; }
+
+/* ─── PROCESS ─── */
+.proc-sec { background: var(--c0); color: var(--white); padding: 96px 72px; }
+.proc-sec .st { color: var(--white); }
+.proc-rail { display: flex; gap: 0; position: relative; margin-top: 16px; }
+.proc-rail::before { content: ''; position: absolute; top: 28px; left: 0; right: 0; height: 1px; background: var(--c2); }
+.proc-step { flex: 1; padding-top: 56px; padding-right: 28px; position: relative; }
+.step-dot { position: absolute; top: 18px; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); border: 3px solid var(--c0); z-index: 1; }
+.step-lbl { font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+.step-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--white); }
+.step-desc { font-size: 0.9rem; color: var(--c5); line-height: 1.65; }
+
+/* ─── CERTS ─── */
+.cert-sec { background: var(--c9); padding: 80px 72px; }
+.cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
+.cert-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 22px; border: 1px solid var(--c7); border-radius: 3px;
+  background: var(--white); transition: border-color 0.2s;
+}
+.cert-card:hover { border-color: var(--gold); }
+.cert-icon { font-size: 1.4rem; }
+.cert-name { font-size: 0.93rem; font-weight: 700; color: var(--c1); }
+.cert-issuer { font-size: 0.77rem; color: var(--c5); }
+
+/* ─── CTA ─── */
+.cta-sec {
+  background: var(--c1); border-top: 3px solid var(--gold);
+  padding: 80px 72px;
+  display: flex; align-items: center; justify-content: space-between; gap: 48px;
+}
+.cta-sec h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 800;
+  color: var(--white); line-height: 1.2; margin-bottom: 12px;
+}
+.cta-sec p { font-size: 1rem; color: var(--c5); line-height: 1.65; max-width: 500px; }
+.cta-btns { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--c0); color: var(--c5);
+  padding: 22px 72px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.8rem; letter-spacing: 0.03em;
+  border-top: 1px solid var(--c2);
+}
+footer a { color: var(--c5); text-decoration: none; transition: color 0.2s; }
+footer a:hover { color: var(--gold-l); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.hero-left > * { animation: fadeUp 0.6s ease both; }
+.hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+.hero-left > *:nth-child(2) { animation-delay: 0.2s; }
+.hero-left > *:nth-child(3) { animation-delay: 0.28s; }
+.hero-left > *:nth-child(4) { animation-delay: 0.36s; }
+.hero-left > *:nth-child(5) { animation-delay: 0.44s; }
+.hero-left > *:nth-child(6) { animation-delay: 0.5s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  nav { padding: 0 24px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 56px 28px 36px; }
+  .hero-left::after { display: none; }
+  .hero-right { padding: 40px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--c2); }
+  .stat-card { background: var(--c1); border-left: none; border-top: 2px solid var(--c3); }
+  section { padding: 64px 28px; }
+  .bridge { flex-direction: column; padding: 48px 28px; gap: 28px; }
+  .bridge-title { flex: none; }
+  .comp-grid { grid-template-columns: 1fr; }
+  .link-cards { grid-template-columns: 1fr; }
+  .proj-grid { grid-template-columns: 1fr 1fr; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .met-grid { grid-template-columns: 1fr 1fr; }
+  .tools-sec { padding: 48px 28px; }
+  .proc-rail { flex-direction: column; gap: 36px; }
+  .proc-rail::before { display: none; }
+  .proc-step { padding-top: 0; padding-left: 34px; }
+  .step-dot { top: 2px; }
+  .cert-sec { padding: 56px 28px; }
+  .cert-grid { grid-template-columns: 1fr; }
+  .cta-sec { flex-direction: column; padding: 56px 28px; }
+  .cta-btns { align-items: flex-start; }
+  footer { padding: 18px 28px; flex-direction: column; gap: 8px; text-align: center; }
+}
+@media (max-width: 600px) {
+  .proj-grid { grid-template-columns: 1fr; }
+  .hero-right { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="nav-logo" href="#">Poonam <span>S.</span></a>
+  <ul>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <a href="https://www.linkedin.com/in/poonams13feb/" target="_blank" class="nav-li">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Marketing Liaison &nbsp;·&nbsp; 12+ Years &nbsp;·&nbsp; APAC · EMEA · Global</p>
+    <h1 class="hero-name">Poonam<br><span class="dim">Shinde</span></h1>
+    <p class="hero-title">Field Marketing &amp; Campaign Operations Expert</p>
+    <p class="hero-tagline">
+      The <strong>bridge between strategy and execution.</strong><br>
+      Translating business intent into offshore-ready briefs — delivering campaigns that move markets across APAC, EMEA &amp; Global.
+    </p>
+    <div class="hero-pills">
+      <a href="https://www.linkedin.com/in/poonams13feb/" target="_blank" class="pill pill-li">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="https://sites.google.com/view/poonamshinde/projects-page" target="_blank" class="pill pill-port">↗ View Project Portfolio</a>
+    </div>
+    <div class="hero-cta">
+      <a href="#portfolio" class="btn btn-gold">View Portfolio ↓</a>
+      <a href="mailto:punams062023@gmail.com" class="btn btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">12<sup style="font-size:1.3rem">+</sup></div>
+      <div class="stat-label">Years in B2B &amp; Field Marketing</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">90<sup style="font-size:1.3rem">+</sup></div>
+      <div class="stat-label">Trade Shows &amp; Events Executed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Industries across Tech, Cyber, FinServ, Industrial, SaaS</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Regions: APAC, EMEA &amp; Global Markets</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── BRIDGE BAND ─── -->
+<div class="bridge">
+  <div class="bridge-title">Why I'm built for<br><em>onshore–offshore<br>coordination</em></div>
+  <ul class="bridge-list">
+    <li>Led 9 marketing coordinators at Wipro — managing end-to-end field campaign delivery across digital, print, video &amp; integrated channels for global enterprise clients including FBBrands (11 PLCC brands).</li>
+    <li>Converted stakeholder requirements into structured creative briefs at Siemens — owning APAC brand compliance across all materials and partner-facing communications.</li>
+    <li>Primary stakeholder contact at BNY — maintained enterprise web properties, event microsites, and leadership pages for APMEA markets while aligning field communications with global business goals.</li>
+    <li>Single point of contact between business units, analytics, and marketing delivery — eliminating bottlenecks by owning the full communication layer across time zones.</li>
+  </ul>
+</div>
+
+<!-- ─── COMPETENCIES ─── -->
+<section class="comp-sec" id="competencies">
+  <p class="ey">Core Competencies</p>
+  <h2 class="st">What I bring to every engagement</h2>
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-icon">🔗</div>
+      <div class="comp-title">Cross-Team Coordination</div>
+      <p class="comp-desc">Operational hub between business stakeholders, creative teams, and offshore production — ensuring nothing falls through the gap across regions and time zones.</p>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">📋</div>
+      <div class="comp-title">Brief Writing &amp; Intake</div>
+      <p class="comp-desc">Translates ambiguous marketing objectives into clear, production-ready briefs — reducing revision cycles and protecting delivery timelines.</p>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">🎯</div>
+      <div class="comp-title">Campaign Operations</div>
+      <p class="comp-desc">End-to-end ownership of logistics: timelines, approvals, asset tracking, and post-campaign reporting across email, social, events, web, and field channels.</p>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">✅</div>
+      <div class="comp-title">Brand &amp; Quality Governance</div>
+      <p class="comp-desc">Brand custodian for APAC at Siemens and multi-brand print governance at Wipro — enforcing global identity and messaging standards across all outbound assets.</p>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">📊</div>
+      <div class="comp-title">Stakeholder Communication</div>
+      <p class="comp-desc">Executive-level dashboards and structured reporting at BNY — tracking campaign ROI, spend efficiency, and engagement metrics for senior leadership.</p>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">⚙️</div>
+      <div class="comp-title">Process &amp; Workflow Improvement</div>
+      <p class="comp-desc">Streamlined campaign delivery timelines at BNY through workflow redesign and cross-team process improvements — measurable lift in execution speed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PORTFOLIO ─── -->
+<section class="portfolio-sec" id="portfolio">
+  <p class="ey">Project Portfolio</p>
+  <h2 class="st">Live work, campaigns &amp; creative assets across brands</h2>
+
+  <div class="port-banner">
+    <div>
+      <p>Live Portfolio</p>
+      <h3>See all project images, Siemens/PolyWorks/Quick Heal campaigns &amp; full media coverage</h3>
+    </div>
+    <a href="https://sites.google.com/view/poonamshinde/projects-page" target="_blank" class="btn btn-gold">Open Portfolio ↗</a>
+  </div>
+
+  <!-- ── BNY MELLON ── -->
+  <div class="brand-section">
+    <div class="brand-header">
+      <span class="brand-tag bt-bny">BNY MELLON</span>
+      <p class="brand-desc">Manager, Marketing &amp; Communications (Aug 2024 – Aug 2025) · APMEA, Global. Managed enterprise digital properties, event marketing, and leadership web pages across India, Singapore &amp; Japan markets.</p>
+    </div>
+    <div class="link-cards">
+      <a href="https://bny.cventevents.com/event/2e8cc4c0-2f08-4a64-8702-e0ce9a322fb1/summary" target="_blank" class="link-card">
+        <div class="lc-icon">🎪</div>
+        <div class="lc-tag">Event Management · Cvent</div>
+        <div class="lc-title">BNY Client Event — Cvent Microsite</div>
+        <div class="lc-desc">Designed and managed the BNY client event registration microsite on Cvent — covering event summary, agenda, speaker management, and attendee communications.</div>
+        <div class="lc-url">↗ bny.cventevents.com</div>
+      </a>
+      <a href="https://www.bny.com/corporate/global/en/about-us/leadership.html" target="_blank" class="link-card">
+        <div class="lc-icon">👤</div>
+        <div class="lc-tag">Web Management · Leadership Pages</div>
+        <div class="lc-title">BNY Global Leadership Profile Pages</div>
+        <div class="lc-desc">Maintained and updated the BNY Global Leadership profile pages — managing executive bios, headshots, and content accuracy for C-suite and senior leadership across the organization.</div>
+        <div class="lc-url">↗ bny.com/about-us/leadership</div>
+      </a>
+      <a href="https://www.bny.com/corporate/in/en.html" target="_blank" class="link-card">
+        <div class="lc-icon">🌏</div>
+        <div class="lc-tag">Web Management · Regional Pages</div>
+        <div class="lc-title">BNY India, Singapore &amp; Japan Market Pages</div>
+        <div class="lc-desc">Managed BNY regional web pages for India, Singapore, and Japan — ensuring accurate local market content, campaign alignment, and brand consistency across APMEA digital properties.</div>
+        <div class="lc-url">↗ bny.com/in/en</div>
+      </a>
+    </div>
+    <div class="proj-grid">
+      <div class="pc">
+        <div class="pc-visual vis-c1"><div class="pc-icon" style="color:var(--gold)">📧</div><div class="pc-sub" style="color:var(--c5)">BNY · Digital</div></div>
+        <div class="pc-info"><span class="pc-tag">Email Campaigns</span><div class="pc-title">Multi-channel B2B Email &amp; Newsletter Campaigns</div></div>
+      </div>
+      <div class="pc">
+        <div class="pc-visual vis-c2"><div class="pc-icon" style="color:var(--gold-l)">📈</div><div class="pc-sub" style="color:var(--c6)">BNY · Analytics</div></div>
+        <div class="pc-info"><span class="pc-tag">Reporting</span><div class="pc-title">Executive ROI &amp; Campaign Performance Dashboards</div></div>
+      </div>
+      <div class="pc">
+        <div class="pc-visual vis-c3"><div class="pc-icon" style="color:var(--c7)">🤖</div><div class="pc-sub" style="color:var(--c6)">BNY · Content</div></div>
+        <div class="pc-info"><span class="pc-tag">AI/ML Marketing</span><div class="pc-title">FinTech AI/ML Solution Campaign Marketing</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WIPRO / FBBRANDS ── -->
+  <div class="brand-section">
+    <div class="brand-header">
+      <span class="brand-tag bt-wip">WIPRO · CLIENT: FBBRANDS</span>
+      <p class="brand-desc">Marketing Lead (Sep 2025 – Jun 2026) · APAC, Global. Led marketing for FBBrands — a multi-brand consumer portfolio — covering print collateral, PLCC printing for all 11 brands, website marketing, email campaigns, and digital campaigns.</p>
+    </div>
+    <div class="link-cards" style="grid-template-columns: 1fr 1fr;">
+      <a href="https://www.fbbrands.com/" target="_blank" class="link-card">
+        <div class="lc-icon">🏷️</div>
+        <div class="lc-tag">Client Website · FBBrands</div>
+        <div class="lc-title">FBBrands — Multi-Brand Consumer Portfolio</div>
+        <div class="lc-desc">Managed integrated marketing for FBBrands across all 11 brand lines — website marketing, digital campaigns, email campaigns, and print collateral including PLCC printing coordination.</div>
+        <div class="lc-url">↗ fbbrands.com</div>
+      </a>
+      <div class="link-card" style="cursor:default;">
+        <div class="lc-icon">🖨️</div>
+        <div class="lc-tag">Print Production · 11 Brands</div>
+        <div class="lc-title">PLCC Print Collateral — All 11 Brand Lines</div>
+        <div class="lc-desc">Managed end-to-end print collateral production including PLCC (Private Label Credit Card) printing across all 11 FBBrands — coordinating with vendors, ensuring brand accuracy, and managing timelines.</div>
+        <div class="lc-url" style="color:var(--c5)">Print Production · Managed In-Role</div>
+      </div>
+    </div>
+    <div class="proj-grid">
+      <div class="pc">
+        <div class="pc-visual vis-c1"><div class="pc-icon" style="color:var(--gold)">🖨️</div><div class="pc-sub" style="color:var(--c5)">Wipro · Print</div></div>
+        <div class="pc-info"><span class="pc-tag">Print Production</span><div class="pc-title">PLCC &amp; Brand Print Collateral — 11 Brands</div></div>
+      </div>
+      <div class="pc">
+        <div class="pc-visual vis-c2"><div class="pc-icon" style="color:var(--gold-l)">💻</div><div class="pc-sub" style="color:var(--c6)">Wipro · Digital</div></div>
+        <div class="pc-info"><span class="pc-tag">Digital Campaigns</span><div class="pc-title">Website Marketing &amp; Digital Campaign Management</div></div>
+      </div>
+      <div class="pc">
+        <div class="pc-visual vis-c3"><div class="pc-icon" style="color:var(--c7)">📧</div><div class="pc-sub" style="color:var(--c6)">Wipro · Email</div></div>
+        <div class="pc-info"><span class="pc-tag">Email Marketing</span><div class="pc-title">Multi-Brand Email Campaign Execution</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SIEMENS ── -->
+  <div class="brand-section">
+    <div class="brand-header">
+      <span class="brand-tag bt-sie">SIEMENS LIMITED</span>
+      <p class="brand-desc">Marketing Manager (May 2021 – Aug 2024) · India, APAC, EMEA. Integrated campaigns, field marketing, trade shows, ABM, and customer events across Industrial Automation &amp; Digital Infrastructure.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="pc"><div class="pc-visual vis-c1"><div class="pc-icon" style="color:var(--gold)">🏛️</div><div class="pc-sub" style="color:var(--c5)">Siemens · Events</div></div><div class="pc-info"><span class="pc-tag">Events</span><div class="pc-title">Customer Summits — APAC Region</div></div></div>
+      <div class="pc"><div class="pc-visual vis-c2"><div class="pc-icon" style="color:var(--gold-l)">🎪</div><div class="pc-sub" style="color:var(--c6)">Siemens · Trade Shows</div></div><div class="pc-info"><span class="pc-tag">Trade Shows</span><div class="pc-title">Industry Events &amp; Trade Show Participation</div></div></div>
+      <div class="pc"><div class="pc-visual vis-c3"><div class="pc-icon" style="color:var(--c7)">📄</div><div class="pc-sub" style="color:var(--c6)">Siemens · Content</div></div><div class="pc-info"><span class="pc-tag">Content</span><div class="pc-title">Sales Collateral &amp; Campaign Creatives</div></div></div>
+      <div class="pc"><div class="pc-visual vis-c2"><div class="pc-icon" style="color:var(--gold-l)">💻</div><div class="pc-sub" style="color:var(--c6)">Siemens · Digital</div></div><div class="pc-info"><span class="pc-tag">Digital</span><div class="pc-title">Webinars &amp; Thought Leadership EDMs</div></div></div>
+      <div class="pc"><div class="pc-visual vis-c1"><div class="pc-icon" style="color:var(--gold)">🎯</div><div class="pc-sub" style="color:var(--c5)">Siemens · ABM</div></div><div class="pc-info"><span class="pc-tag">ABM</span><div class="pc-title">Account-Based Marketing Programmes</div></div></div>
+      <div class="pc"><div class="pc-visual vis-c3"><div class="pc-icon" style="color:var(--c7)">📰</div><div class="pc-sub" style="color:var(--c6)">Siemens · PR</div></div><div class="pc-info"><span class="pc-tag">PR</span><div class="pc-title">Media Relations &amp; Analyst Briefings</div></div></div>
+    </div>
+    <a href="https://sites.google.com/view/poonamshinde/projects-page" target="_blank" class="view-btn">View Siemens Project Images ↗</a>
+  </div>
+
+  <!-- ── POLYWORKS ── -->
+  <div class="brand-section">
+    <div class="brand-header">
+      <span class="brand-tag bt-pol">POLYWORKS INDIA</span>
+      <p class="brand-desc">Marketing Specialist (Jul 2018 – Jun 2020) · India, APAC. Trade shows, user seminars, webinars, and PR for advanced manufacturing metrology software.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="pc"><div class="pc-visual vis-c2"><div class="pc-icon" style="color:var(--gold-l)">🎤</div><div class="pc-sub" style="color:var(--c6)">PolyWorks · Events</div></div><div class="pc-info"><span class="pc-tag">Events</span><div class="pc-title">User Seminars &amp; VIP Customer Events</div></div></div>
+      <div class="pc"><div class="pc-visual vis-c3"><div class="pc-icon" style="color:var(--c7)">🏭</div><div class="pc-sub" style="color:var(--c6)">PolyWorks · IMTEX</div></div><div class="pc-info"><span class="pc-tag">Trade Shows</span><div class="pc-title">IMTEX 2019 &amp; Industry Trade Shows</div></div></div>
+      <div class="pc"><div class="pc-visual vis-c1"><div class="pc-icon" style="color:var(--gold)">📱</div><div class="pc-sub" style="color:var(--c5)">PolyWorks · Digital</div></div><div class="pc-info"><span class="pc-tag">Digital</span><div class="pc-title">Webinars &amp; Social Media Campaigns</div></div></div>
+    </div>
+    <div class="pr-links">
+      <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--c4);margin-bottom:4px;">Media Coverage</p>
+      <a href="https://www.themachinemaker.com/news/polyworks-india-annual-conference-2019" target="_blank" class="pr-link">↗ PolyWorks Annual Conference 2019 — The Machine Maker</a>
+      <a href="https://www.themachinemaker.com/imtex/polyworks-india-at-imtex-2019" target="_blank" class="pr-link">↗ PolyWorks at IMTEX 2019 — The Machine Maker</a>
+      <a href="https://www.themachinemaker.com/news/tata-motors-bestows-polyworks-with-certificate-for-outstanding-vehicle-dimensional-analysis" target="_blank" class="pr-link">↗ Tata Motors Certificate — Outstanding Dimensional Analysis</a>
+      <a href="https://mfgtechupdate.com/2019/01/amar-kulkarni-vice-president-polyworks-software-india-pvt-ltd/" target="_blank" class="pr-link">↗ VP Interview — Manufacturing Tech Update</a>
+    </div>
+  </div>
+
+  <!-- ── QUICK HEAL ── -->
+  <div class="brand-section">
+    <div class="brand-header">
+      <span class="brand-tag bt-qh">QUICK HEAL / SEQRITE</span>
+      <p class="brand-desc">Program Marketing Executive (Oct 2015 – Jun 2018) · India, APAC, EMEA, USA. Trade shows, channel events, digital campaigns, and partner marketing for enterprise cybersecurity.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="pc"><div class="pc-visual vis-c1"><div class="pc-icon" style="color:var(--gold)">🛡️</div><div class="pc-sub" style="color:var(--c5)">Seqrite · Events</div></div><div class="pc-info"><span class="pc-tag">Trade Shows</span><div class="pc-title">Seqrite Trade Shows — India, APAC &amp; International</div></div></div>
+      <div class="pc"><div class="pc-visual vis-c3"><div class="pc-icon" style="color:var(--c7)">🤝</div><div class="pc-sub" style="color:var(--c6)">Quick Heal · Channel</div></div><div class="pc-info"><span class="pc-tag">Channel</span><div class="pc-title">Channel Partner Events &amp; Co-Marketing Programmes</div></div></div>
+      <div class="pc"><div class="pc-visual vis-c2"><div class="pc-icon" style="color:var(--gold-l)">📰</div><div class="pc-sub" style="color:var(--c6)">Quick Heal · PR</div></div>
+        <div class="pc-info"><span class="pc-tag">PR & Media</span><div class="pc-title">Press Coverage &amp; ISO Certification PR</div>
+          <div class="pr-links" style="margin-top:10px;">
+            <a href="https://varonline.com/keeping-it-secure/" target="_blank" class="pr-link" style="font-size:0.78rem;">↗ Keeping It Secure — VAR Online</a>
+            <a href="https://varonline.com/quick-heal-certified-with-iso-27001-and-iso-20000/" target="_blank" class="pr-link" style="font-size:0.78rem;">↗ ISO Certification — VAR Online</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a href="https://sites.google.com/view/poonamshinde/projects-page" target="_blank" class="view-btn">View All Project Photos ↗</a>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ─── -->
+<section class="exp-sec" id="experience">
+  <p class="ey">Professional Experience</p>
+  <h2 class="st">Where I've driven alignment &amp; delivery</h2>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <span class="exp-tag">Enterprise Tech · APAC/Global</span>
+      <div class="exp-company">Wipro Limited</div>
+      <div class="exp-role">Marketing Lead · Sep 2025 – Jun 2026 · Client: FBBrands</div>
+      <ul class="exp-wins">
+        <li>Led 9 marketing coordinators driving execution excellence across field marketing campaigns.</li>
+        <li>Managed print collateral including PLCC printing for all 11 FBBrands brand lines.</li>
+        <li>Owned website marketing, email campaigns, and digital campaign management for the client.</li>
+        <li>Enhanced audience engagement by 10% via CMS/DAM-managed external channel improvements.</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <span class="exp-tag">Financial Services · APMEA/Global</span>
+      <div class="exp-company">BNY Mellon</div>
+      <div class="exp-role">Manager, Marketing &amp; Communications · Aug 2024 – Aug 2025</div>
+      <ul class="exp-wins">
+        <li>Managed BNY India, Singapore &amp; Japan regional website pages and global leadership profile pages.</li>
+        <li>Built and managed client event microsites on Cvent for APMEA markets.</li>
+        <li>Executed multi-channel B2B campaigns — email, newsletters, and field marketing — boosting stakeholder engagement.</li>
+        <li>Built executive dashboards tracking campaign ROI, spend efficiency, and engagement for leadership.</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <span class="exp-tag">Industrial Automation · APAC/EMEA</span>
+      <div class="exp-company">Siemens Limited</div>
+      <div class="exp-role">Marketing Manager · May 2021 – Aug 2024</div>
+      <ul class="exp-wins">
+        <li>Developed APAC marketing strategies for Industrial Automation, Mechanical Engineering &amp; Digital Infrastructure.</li>
+        <li>Brand custodian for APAC — enforced global brand identity across all materials and channel partner comms.</li>
+        <li>Owned APAC marketing budget across demand gen, digital, events, and sales enablement.</li>
+        <li>Increased qualified lead generation by 15% via strategic digital and ABM campaigns.</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <span class="exp-tag">SaaS · Cybersecurity · Manufacturing</span>
+      <div class="exp-company">ProMobi · PolyWorks · Quick Heal</div>
+      <div class="exp-role">2013 – 2021 · Multiple Roles</div>
+      <ul class="exp-wins">
+        <li>Planned and executed 90+ trade shows, seminars, webinars across India, APAC &amp; EMEA.</li>
+        <li>Managed product launches, channel events, and partner co-marketing driving qualified pipeline.</li>
+        <li>Developed sales enablement toolkits, PR coverage, and campaign assets supporting revenue growth.</li>
+        <li>Led digital campaigns, email nurtures, and social media programmes across multiple technology brands.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TOOLS ─── -->
+<div class="tools-sec" id="tools">
+  <p class="ey">MarTech &amp; Operations Stack</p>
+  <div class="tools-title">Tools I use to bridge, track &amp; deliver</div>
+  <div class="tools-cloud">
+    <span class="tool-pill hl">HubSpot</span>
+    <span class="tool-pill hl">Salesforce CRM</span>
+    <span class="tool-pill hl">JIRA</span>
+    <span class="tool-pill hl">Workfront</span>
+    <span class="tool-pill hl">Cvent</span>
+    <span class="tool-pill hl">LinkedIn Campaign Manager</span>
+    <span class="tool-pill hl">6Sense</span>
+    <span class="tool-pill">Power BI</span>
+    <span class="tool-pill">Google Analytics</span>
+    <span class="tool-pill">Google Search Console</span>
+    <span class="tool-pill">Meta Business Suite</span>
+    <span class="tool-pill">Hootsuite</span>
+    <span class="tool-pill">WordPress</span>
+    <span class="tool-pill">Mailchimp</span>
+    <span class="tool-pill">QlikSense</span>
+    <span class="tool-pill">Adobe InDesign</span>
+    <span class="tool-pill">Canva</span>
+    <span class="tool-pill">Microsoft Copilot</span>
+    <span class="tool-pill">ChatGPT / Claude AI</span>
+    <span class="tool-pill">MS Teams / Zoom</span>
+    <span class="tool-pill">Advanced Excel</span>
+    <span class="tool-pill">CMS / DAM Systems</span>
+  </div>
+</div>
+
+<!-- ─── METRICS ─── -->
+<section class="met-sec">
+  <p class="ey">Impact at a Glance</p>
+  <h2 class="st">Outcomes that matter</h2>
+  <div class="met-grid">
+    <div class="met-item"><div class="met-num">90<sup>+</sup></div><div class="met-label">Trade shows &amp; events executed across APMEA</div></div>
+    <div class="met-item"><div class="met-num">30<sup>%</sup></div><div class="met-label">Boost in multi-channel stakeholder engagement</div></div>
+    <div class="met-item"><div class="met-num">15<sup>%</sup></div><div class="met-label">Increase in qualified lead generation at Siemens</div></div>
+    <div class="met-item"><div class="met-num">11</div><div class="met-label">Brands managed for PLCC print collateral at Wipro</div></div>
+  </div>
+</section>
+
+<!-- ─── PROCESS ─── -->
+<section class="proc-sec">
+  <p class="ey" style="color:var(--gold)">How I Work</p>
+  <h2 class="st">My coordination process</h2>
+  <div class="proc-rail">
+    <div class="proc-step"><div class="step-dot"></div><div class="step-lbl">Step 01</div><div class="step-title">Intake &amp; Requirement Gathering</div><p class="step-desc">Capture business goals, campaign scope, and channel mix from stakeholders — asking the right questions to fill every gap before production begins.</p></div>
+    <div class="proc-step"><div class="step-dot"></div><div class="step-lbl">Step 02</div><div class="step-title">Brief &amp; Prioritization</div><p class="step-desc">Convert inputs into structured, offshore-ready briefs — with clear specs, timelines, and dependencies that teams can act on without back-and-forth.</p></div>
+    <div class="proc-step"><div class="step-dot"></div><div class="step-lbl">Step 03</div><div class="step-title">Execution &amp; Tracking</div><p class="step-desc">Manage campaign progress, approval cycles, and brand compliance — surfacing blockers before they become delays and keeping all stakeholders aligned.</p></div>
+    <div class="proc-step"><div class="step-dot"></div><div class="step-lbl">Step 04</div><div class="step-title">Review &amp; Improvement</div><p class="step-desc">Close the loop with performance insights, identify workflow inefficiencies, and document what worked — so every next campaign runs better and faster.</p></div>
+  </div>
+</section>
+
+<!-- ─── CERTS ─── -->
+<section class="cert-sec">
+  <p class="ey">Credentials</p>
+  <h2 class="st">Certifications &amp; Education</h2>
+  <div class="cert-grid">
+    <div class="cert-card"><div class="cert-icon">🎓</div><div><div class="cert-name">MBA — Marketing Management</div><div class="cert-issuer">Savitribai Phule Pune University</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🎓</div><div><div class="cert-name">BCA — Computer Applications</div><div class="cert-issuer">Savitribai Phule Pune University</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🏅</div><div><div class="cert-name">HubSpot Inbound Marketing Certified</div><div class="cert-issuer">HubSpot Academy</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🏅</div><div><div class="cert-name">Google Analytics Certified</div><div class="cert-issuer">Google</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🏅</div><div><div class="cert-name">Generative AI Fundamentals</div><div class="cert-issuer">AI Professional Certification</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🏅</div><div><div class="cert-name">Data Centre Infrastructure (CDCP)</div><div class="cert-issuer">Professional Certification</div></div></div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<div class="cta-sec" id="contact">
+  <div>
+    <h2>Ready to bridge your onshore &amp; offshore marketing teams?</h2>
+    <p>12+ years coordinating complex campaigns across regions, vendors, and channels — I bring the clarity, structure, and communication discipline your delivery engine needs.</p>
+  </div>
+  <div class="cta-btns">
+    <a href="mailto:punams062023@gmail.com" class="btn btn-gold">📧 Email Me →</a>
+    <a href="https://www.linkedin.com/in/poonams13feb/" target="_blank" class="btn btn-ghost">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      Connect on LinkedIn
+    </a>
+    <a href="https://sites.google.com/view/poonamshinde/projects-page" target="_blank" class="btn btn-ghost">View Full Project Portfolio ↗</a>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span>© 2026 Poonam Shinde &nbsp;·&nbsp; Marketing Liaison &nbsp;·&nbsp; Bengaluru / Pune, India &nbsp;·&nbsp; +91 72497 86416</span>
+  <span>
+    <a href="https://www.linkedin.com/in/poonams13feb/" target="_blank">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="https://sites.google.com/view/poonamshinde/projects-page" target="_blank">Project Portfolio</a> &nbsp;·&nbsp;
+    <a href="mailto:punams062023@gmail.com">punams062023@gmail.com</a>
+  </span>
+</footer>
+
+</body>
+</html>
